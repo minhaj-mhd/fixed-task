@@ -1,0 +1,61 @@
+{
+    "schema_version": 2,
+    "created_at": "2026-07-18T21:41:55.453653Z",
+    "harbor": {
+        "version": "0.19.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "VerifierTimeoutError",
+            "AgentAuthenticationError",
+            "VerifierOutputParseError",
+            "AgentTimeoutError",
+            "ApiUsageLimitError",
+            "RewardFileNotFoundError",
+            "AgentSafetyRefusalError",
+            "RewardFileEmptyError",
+            "ModelNotFoundError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 1,
+            "task": {
+                "name": "log-report",
+                "type": "local",
+                "digest": "sha256:ad3a4b96c4564983f7bd82fab652e55c5cc9e4a136ae07001287db629b6f641a",
+                "path": "log-report"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false
+            }
+        }
+    ]
+}
